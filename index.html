@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ePajak - Sistem Administrasi Pajak Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-landmark animate__animated animate__pulse animate__infinite"></i>
+            </div>
+            <h2>ePajak</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p>Sedang memuat sistem...</p>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page active animate__animated animate__fadeIn">
+        <div class="login-container">
+            <div class="login-background">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+            <div class="login-card animate__animated animate__slideInUp">
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-landmark"></i>
+                        <h1>ePajak</h1>
+                    </div>
+                    <p>Sistem Administrasi Pajak Digital Indonesia</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">NPWP / Username</label>
+                        <div class="input-group">
+                            <i class="fas fa-id-card input-icon"></i>
+                            <input type="text" id="username" placeholder="Masukkan NPWP atau Username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="Masukkan password" required>
+                            <i class="fas fa-eye toggle-password"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Ingat saya
+                        </label>
+                        <a href="#" class="forgot-password" onclick="showForgotPassword()">Lupa password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Masuk</span>
+                        <div class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Belum punya akun? <a href="#" onclick="showRegister()">Daftar sekarang</a></p>
+                </div>
+                
+                <div class="security-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Data Anda aman dan terenkripsi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <h3>Lupa Password</h3>
+                <button class="modal-close" onclick="closeModal('forgotPasswordModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Masukkan email Anda untuk menerima link reset password</p>
+                <form id="forgotPasswordForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> Kirim Link Reset
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page animate__animated animate__fadeIn">
+        <div class="login-container">
+            <div class="login-background">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+            <div class="login-card animate__animated animate__slideInUp">
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-landmark"></i>
+                        <h1>ePajak</h1>
+                    </div>
+                    <p>Daftar Akun Baru</p>
+                </div>
+                
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <label for="regName">Nama Lengkap</label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="regName" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regNpwp">NPWP</label>
+                        <div class="input-group">
+                            <i class="fas fa-id-card input-icon"></i>
+                            <input type="text" id="regNpwp" placeholder="XX.XXX.XXX.X-XXX.XXX" maxlength="20" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="regEmail" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPhone">No. Telepon</label>
+                        <div class="input-group">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" id="regPhone" placeholder="0812-3456-7890" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="regPassword" placeholder="Minimal 8 karakter" required>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Konfirmasi Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="regConfirmPassword" placeholder="Ulangi password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" required>
+                            <span class="checkmark"></span>
+                            Saya setuju dengan <a href="#" onclick="showTerms()">Syarat & Ketentuan</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Daftar</span>
+                        <div class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Sudah punya akun? <a href="#" onclick="showLogin()">Masuk</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content modal-large animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <h3>Syarat & Ketentuan</h3>
+                <button class="modal-close" onclick="closeModal('termsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="terms-content">
+                    <h4>1. Penggunaan Layanan</h4>
+                    <p>Layanan ePajak disediakan oleh Direktorat Jenderal Pajak untuk memudahkan wajib pajak dalam melaksanakan kewajiban perpajakan.</p>
+                    
+                    <h4>2. Keamanan Data</h4>
+                    <p>Kami menjamin keamanan data pribadi Anda dengan enkripsi tingkat enterprise dan tidak akan membagikan informasi kepada pihak ketiga.</p>
+                    
+                    <h4>3. Kewajiban Pengguna</h4>
+                    <p>Pengguna bertanggung jawab atas kebenaran data yang dimasukkan dan kelengkapan dokumen yang diunggah.</p>
+                    
+                    <h4>4. Privasi</h4>
+                    <p>Kebijakan privasi kami mengatur bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="page">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-landmark"></i>
+                    <h2>ePajak</h2>
+                </div>
+                <button class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-page="dashboard">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                            <span class="nav-badge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="taxCalculation">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-calculator"></i>
+                            <span>Kalkulasi Pajak</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="payment">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Pembayaran</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="reports">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Laporan Pajak</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="history">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-history"></i>
+                            <span>Riwayat</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="efiling">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>e-Filing</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="billing">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Tagihan</span>
+                            <span class="nav-badge danger">2</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="settings">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Pengaturan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="help">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Bantuan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="profile">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-user"></i>
+                            <span>Profil</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <img src="https://picsum.photos/seed/user/40/40" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">Ahmad Wijaya</span>
+                        <span class="user-role">Wajib Pajak</span>
+                    </div>
+                </div>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <div class="breadcrumb">
+                        <span>Home</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span id="breadcrumbPage">Dashboard</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Cari...">
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="action-btn" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        
+                        <div class="notification-bell" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </div>
+                        
+                        <div class="user-profile" onclick="toggleUserMenu()">
+                            <img src="https://picsum.photos/seed/user/40/40" alt="User" class="user-avatar">
+                            <div class="user-info">
+                                <span class="user-name">Ahmad Wijaya</span>
+                                <span class="user-role">Wajib Pajak</span>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notification Dropdown -->
+            <div id="notificationDropdown" class="notification-dropdown">
+                <div class="notification-header">
+                    <h4>Notifikasi</h4>
+                    <button class="mark-all-read">Tandai semua dibaca</button>
+                </div>
+                <div class="notification-list">
+                    <div class="notification-item unread" onclick="viewNotification(1)">
+                        <div class="notification-icon info">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Pengingat Pembayaran PPh Pasal 21</h4>
+                            <p>Pembayaran untuk periode November 2024 akan jatuh tempo dalam 5 hari</p>
+                            <span class="notification-time">2 jam yang lalu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item unread" onclick="viewNotification(2)">
+                        <div class="notification-icon success">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Pembayaran Berhasil</h4>
+                            <p>Pembayaran PPN periode Oktober 2024 telah berhasil diproses</p>
+                            <span class="notification-time">1 hari yang lalu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item" onclick="viewNotification(3)">
+                        <div class="notification-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Dokumen Diperlukan</h4>
+                            <p>Silakan upload dokumen pendukung untuk laporan pajak Q3 2024</p>
+                            <span class="notification-time">3 hari yang lalu</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="notification-footer">
+                    <a href="#" onclick="showAllNotifications()">Lihat semua notifikasi</a>
+                </div>
+            </div>
+
+            <!-- User Menu Dropdown -->
+            <div id="userMenuDropdown" class="user-menu-dropdown">
+                <a href="#" onclick="showProfile()">
+                    <i class="fas fa-user"></i>
+                    <span>Profil Saya</span>
+                </a>
+                <a href="#" onclick="showSettings()">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </a>
+                <a href="#" onclick="showHelp()">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Bantuan</span>
+                </a>
+                <hr>
+                <a href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="content-page active animate__animated animate__fadeIn">
+                <div class="dashboard-welcome">
+                    <h2>Selamat Datang, Ahmad Wijaya!</h2>
+                    <p>Semoga hari Anda menyenangkan. Berikut ringkasan pajak Anda hari ini.</p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Pajak Tahun Ini</h3>
+                            <p class="stat-value">Rp 45.000.000</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> +12% dari tahun lalu
+                            </span>
+                        </div>
+                        <div class="stat-chart">
+                            <canvas id="miniChart1"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Pajak Terbayar</h3>
+                            <p class="stat-value">Rp 35.000.000</p>
+                            <span class="stat-change">77.8% terbayar</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 77.8%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Menunggu Pembayaran</h3>
+                            <p class="stat-value">Rp 10.000.000</p>
+                            <span class="stat-change">2 tagihan aktif</span>
+                        </div>
+                        <button class="btn btn-sm btn-primary" onclick="showPayment()">
+                            Bayar Sekarang
+                        </button>
+                    </div>
+                    
+                    <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Jatuh Tempo Terdekat</h3>
+                            <p class="stat-value">15 Des 2024</p>
+                            <span class="stat-change">PPh Pasal 21</span>
+                        </div>
+                        <div class="countdown" id="countdown">
+                            <span>5</span> hari lagi
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card animate__animated animate__fadeInLeft">
+                        <div class="card-header">
+                            <h3>Tagihan Pajak Aktif</h3>
+                            <a href="#" class="btn-link" onclick="showAllBills()">Lihat semua</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="tax-bill" onclick="payBill(1)">
+                                <div class="bill-info">
+                                    <h4>PPh Pasal 21</h4>
+                                    <p>Periode: Nov 2024</p>
+                                    <span class="bill-status urgent">Urgent</span>
+                                </div>
+                                <div class="bill-amount">
+                                    <span class="amount">Rp 5.000.000</span>
+                                    <span class="due-date">Jatuh tempo: 15 Des 2024</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary">Bayar</button>
+                            </div>
+                            
+                            <div class="tax-bill" onclick="payBill(2)">
+                                <div class="bill-info">
+                                    <h4>PPN</h4>
+                                    <p>Periode: Nov 2024</p>
+                                    <span class="bill-status pending">Pending</span>
+                                </div>
+                                <div class="bill-amount">
+                                    <span class="amount">Rp 5.000.000</span>
+                                    <span class="due-date">Jatuh tempo: 20 Des 2024</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary">Bayar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card animate__animated animate__fadeInRight">
+                        <div class="card-header">
+                            <h3>Grafik Pembayaran</h3>
+                            <select class="form-select" onchange="updateChart(this.value)">
+                                <option value="6">6 Bulan Terakhir</option>
+                                <option value="12">1 Tahun</option>
+                                <option value="24">2 Tahun</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="paymentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card animate__animated animate__fadeInLeft">
+                        <div class="card-header">
+                            <h3>Notifikasi Terbaru</h3>
+                            <a href="#" class="btn-link" onclick="showAllNotifications()">Lihat semua</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="notification-item unread" onclick="viewNotification(1)">
+                                <div class="notification-icon info">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Pengingat Pembayaran PPh Pasal 21</h4>
+                                    <p>Pembayaran untuk periode November 2024 akan jatuh tempo dalam 5 hari</p>
+                                    <span class="notification-time">2 jam yang lalu</span>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item unread" onclick="viewNotification(2)">
+                                <div class="notification-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Pembayaran Berhasil</h4>
+                                    <p>Pembayaran PPN periode Oktober 2024 telah berhasil diproses</p>
+                                    <span class="notification-time">1 hari yang lalu</span>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item" onclick="viewNotification(3)">
+                                <div class="notification-icon warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Dokumen Diperlukan</h4>
+                                    <p>Silakan upload dokumen pendukung untuk laporan pajak Q3 2024</p>
+                                    <span class="notification-time">3 hari yang lalu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card animate__animated animate__fadeInRight">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" onclick="showTaxCalculation()">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>Hitung Pajak</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="showPayment()">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Bayar Pajak</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="showEFiling()">
+                                    <i class="fas fa-file-upload"></i>
+                                    <span>e-Filing</span>
+                                </button>
+                                <button class="quick-action-btn" onclick="showReports()">
+                                    <i class="fas fa-download"></i>
+                                    <span>Unduh Laporan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Calculation Page -->
+            <div id="taxCalculation" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Kalkulator Pajak</h2>
+                    <p>Hitung jumlah pajak yang harus Anda bayar dengan mudah dan akurat</p>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp">
+                    <div class="card-header">
+                        <h3>Kalkulator Pajak Penghasilan (PPh)</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-outline" onclick="resetCalculator()">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="calculation-steps">
+                            <div class="step active" id="step1">
+                                <div class="step-number">1</div>
+                                <div class="step-title">Informasi Dasar</div>
+                            </div>
+                            <div class="step" id="step2">
+                                <div class="step-number">2</div>
+                                <div class="step-title">Detail Penghasilan</div>
+                            </div>
+                            <div class="step" id="step3">
+                                <div class="step-number">3</div>
+                                <div class="step-title">Hasil Perhitungan</div>
+                            </div>
+                        </div>
+
+                        <form id="taxCalcForm">
+                            <div id="calcStep1" class="calc-step-content">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Jenis Pajak</label>
+                                        <select class="form-select" id="taxType" onchange="updateTaxForm()">
+                                            <option value="21">PPh Pasal 21</option>
+                                            <option value="22">PPh Pasal 22</option>
+                                            <option value="23">PPh Pasal 23</option>
+                                            <option value="25">PPh Pasal 25</option>
+                                            <option value="29">PPh Pasal 29</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Periode Pajak</label>
+                                        <input type="month" class="form-control" id="taxPeriod" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Status PTKP</label>
+                                        <select class="form-select" id="ptkp">
+                                            <option value="54000000">TK/0 - Rp 54.000.000</option>
+                                            <option value="58500000">TK/1 - Rp 58.500.000</option>
+                                            <option value="63000000">TK/2 - Rp 63.000.000</option>
+                                            <option value="67500000">TK/3 - Rp 67.500.000</option>
+                                            <option value="58500000">K/0 - Rp 58.500.000</option>
+                                            <option value="63000000">K/1 - Rp 63.000.000</option>
+                                            <option value="67500000">K/2 - Rp 67.500.000</option>
+                                            <option value="72000000">K/3 - Rp 72.000.000</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Status Perkawinan</label>
+                                        <select class="form-select">
+                                            <option>Menikah</option>
+                                            <option>Belum Menikah</option>
+                                            <option>Cerai</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="nextCalcStep(2)">
+                                    Lanjut <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+
+                            <div id="calcStep2" class="calc-step-content" style="display: none;">
+                                <div class="form-group">
+                                    <label>Penghasilan Bruto per Bulan (Rp)</label>
+                                    <input type="number" class="form-control" id="grossIncome" placeholder="0" oninput="calculateLiveTax()">
+                                    <small class="form-hint">Masukkan total penghasilan sebelum pajak</small>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Biaya Jabatan (%)</label>
+                                        <input type="number" class="form-control" id="jobExpense" value="5" min="0" max="100" oninput="calculateLiveTax()">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Iuran Jaminan (Rp)</label>
+                                        <input type="number" class="form-control" id="insurance" placeholder="0" oninput="calculateLiveTax()">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Penghasilan Lainnya (Rp)</label>
+                                    <input type="number" class="form-control" id="otherIncome" placeholder="0" oninput="calculateLiveTax()">
+                                </div>
+
+                                <div class="live-calculation">
+                                    <h4>Preview Perhitungan</h4>
+                                    <div class="preview-grid">
+                                        <div class="preview-item">
+                                            <label>Penghasilan Netto</label>
+                                            <span id="previewNet">Rp 0</span>
+                                        </div>
+                                        <div class="preview-item">
+                                            <label>Pajak Estimasi</label>
+                                            <span id="previewTax">Rp 0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" onclick="prevCalcStep(1)">
+                                        <i class="fas fa-arrow-left"></i> Kembali
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="nextCalcStep(3)">
+                                        Hitung <i class="fas fa-calculator"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="calcStep3" class="calc-step-content" style="display: none;">
+                                <div id="taxResult" class="tax-result">
+                                    <h4>Hasil Perhitungan Pajak</h4>
+                                    <div class="result-grid">
+                                        <div class="result-item">
+                                            <label>Penghasilan Bruto</label>
+                                            <span id="resultGross">Rp 0</span>
+                                        </div>
+                                        <div class="result-item">
+                                            <label>Penghasilan Netto</label>
+                                            <span id="resultNet">Rp 0</span>
+                                        </div>
+                                        <div class="result-item">
+                                            <label>PKP</label>
+                                            <span id="resultPKP">Rp 0</span>
+                                        </div>
+                                        <div class="result-item highlight">
+                                            <label>Pajak Terhutang</label>
+                                            <span id="resultTax">Rp 0</span>
+                                        </div>
+                                        <div class="result-item">
+                                            <label>Pajak per Bulan</label>
+                                            <span id="resultMonthlyTax">Rp 0</span>
+                                        </div>
+                                        <div class="result-item">
+                                            <label>Take Home Pay</label>
+                                            <span id="resultTakeHome">Rp 0</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="tax-breakdown">
+                                        <h5>Detail Perhitungan</h5>
+                                        <div class="breakdown-item">
+                                            <span>Penghasilan Bruto</span>
+                                            <span id="breakdownGross">Rp 0</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>Biaya Jabatan (5%)</span>
+                                            <span id="breakdownExpense">- Rp 0</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>Iuran Jaminan</span>
+                                            <span id="breakdownInsurance">- Rp 0</span>
+                                        </div>
+                                        <div class="breakdown-item total">
+                                            <span>Penghasilan Netto</span>
+                                            <span id="breakdownNet">Rp 0</span>
+                                        </div>
+                                        <div class="breakdown-item">
+                                            <span>PTKP Tahunan</span>
+                                            <span id="breakdownPTKP">- Rp 0</span>
+                                        </div>
+                                        <div class="breakdown-item total">
+                                            <span>PKP Tahunan</span>
+                                            <span id="breakdownPKP">Rp 0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" onclick="prevCalcStep(2)">
+                                        <i class="fas fa-arrow-left"></i> Kembali
+                                    </button>
+                                    <button type="button" class="btn btn-success" onclick="proceedToPayment()">
+                                        <i class="fas fa-arrow-right"></i> Lanjut ke Pembayaran
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="saveCalculation()">
+                                        <i class="fas fa-save"></i> Simpan Perhitungan
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card-header">
+                        <h3>Riwayat Perhitungan</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="calculation-history">
+                            <div class="history-item">
+                                <div class="history-date">15 Nov 2024</div>
+                                <div class="history-details">
+                                    <h4>PPh Pasal 21 - Nov 2024</h4>
+                                    <p>Pajak: Rp 1.500.000</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline">Lihat Detail</button>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-date">15 Okt 2024</div>
+                                <div class="history-details">
+                                    <h4>PPh Pasal 21 - Okt 2024</h4>
+                                    <p>Pajak: Rp 1.500.000</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Page -->
+            <div id="payment" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Pembayaran Pajak</h2>
+                    <p>Lakukan pembayaran pajak Anda dengan aman dan mudah</p>
+                </div>
+
+                <div class="payment-flow">
+                    <div class="card animate__animated animate__fadeInUp">
+                        <div class="card-header">
+                            <h3>Ringkasan Pembayaran</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-summary">
+                                <div class="summary-header">
+                                    <h4>Detail Tagihan</h4>
+                                    <span class="payment-id">ID: PAY-2024-001234</span>
+                                </div>
+                                
+                                <div class="summary-details">
+                                    <div class="summary-item">
+                                        <span>Jenis Pajak</span>
+                                        <span id="paymentTaxType">PPh Pasal 21</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Periode</span>
+                                        <span id="paymentPeriod">November 2024</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>NPWP</span>
+                                        <span>12.345.678.9-123.456</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Nama Wajib Pajak</span>
+                                        <span>Ahmad Wijaya</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Tanggal Jatuh Tempo</span>
+                                        <span class="text-danger">15 Desember 2024</span>
+                                    </div>
+                                    <div class="summary-item total">
+                                        <span>Total Pembayaran</span>
+                                        <span id="paymentTotal">Rp 5.000.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="card-header">
+                            <h3>Pilih Metode Pembayaran</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-methods">
+                                <div class="method-category">
+                                    <h4>Transfer Bank</h4>
+                                    <div class="method-options">
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="bca" checked>
+                                            <div class="method-card">
+                                                <img src="https://picsum.photos/seed/bca/60/30" alt="BCA">
+                                                <div>
+                                                    <h5>BCA Virtual Account</h5>
+                                                    <p>BCA, BCA Mobile, KlikBCA</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="mandiri">
+                                            <div class="method-card">
+                                                <img src="https://picsum.photos/seed/mandiri/60/30" alt="Mandiri">
+                                                <div>
+                                                    <h5>Mandiri Virtual Account</h5>
+                                                    <p>Mandiri Online, Livin'</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="bni">
+                                            <div class="method-card">
+                                                <img src="https://picsum.photos/seed/bni/60/30" alt="BNI">
+                                                <div>
+                                                    <h5>BNI Virtual Account</h5>
+                                                    <p>BNI Mobile, BNI Internet</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="method-category">
+                                    <h4>E-Wallet</h4>
+                                    <div class="method-options">
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="gopay">
+                                            <div class="method-card">
+                                                <i class="fab fa-google-pay" style="font-size: 32px; color: #00a86b;"></i>
+                                                <div>
+                                                    <h5>GoPay</h5>
+                                                    <p>GoJek, GoPay</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="ovo">
+                                            <div class="method-card">
+                                                <i class="fas fa-wallet" style="font-size: 32px; color: #6b46c1;"></i>
+                                                <div>
+                                                    <h5>OVO</h5>
+                                                    <p>OVO Cash, OVO Points</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="dana">
+                                            <div class="method-card">
+                                                <i class="fas fa-wallet" style="font-size: 32px; color: #0ea5e9;"></i>
+                                                <div>
+                                                    <h5>DANA</h5>
+                                                    <p>DANA Balance, DANA Debit</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="method-category">
+                                    <h4>Retail Outlet</h4>
+                                    <div class="method-options">
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="alfamart">
+                                            <div class="method-card">
+                                                <i class="fas fa-store" style="font-size: 32px; color: #ef4444;"></i>
+                                                <div>
+                                                    <h5>Alfamart</h5>
+                                                    <p>Bayar di Alfamart terdekat</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="method-option">
+                                            <input type="radio" name="paymentMethod" value="indomaret">
+                                            <div class="method-card">
+                                                <i class="fas fa-store" style="font-size: 32px; color: #00a86b;"></i>
+                                                <div>
+                                                    <h5>Indomaret</h5>
+                                                    <p>Bayar di Indomaret terdekat</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="paymentDetails" class="card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="card-header">
+                            <h3>Detail Pembayaran</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="vaDetails" class="payment-details">
+                                <div class="va-info">
+                                    <div class="va-header">
+                                        <i class="fas fa-university"></i>
+                                        <h4>Virtual Account BCA</h4>
+                                    </div>
+                                    <div class="va-number">
+                                        <label>Nomor Virtual Account</label>
+                                        <div class="va-display">
+                                            <span>8870123456789012</span>
+                                            <button class="btn btn-sm" onclick="copyVA()">
+                                                <i class="fas fa-copy"></i> Salin
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="va-instructions">
+                                        <h5>Cara Pembayaran:</h5>
+                                        <ol>
+                                            <li>Buka aplikasi BCA Mobile atau kunjungi ATM BCA terdekat</li>
+                                            <li>Pilih menu "Transfer" → "Ke Rekening BCA Virtual Account"</li>
+                                            <li>Masukkan nomor Virtual Account: 8870123456789012</li>
+                                            <li>Masukkan jumlah pembayaran: Rp 5.000.000</li>
+                                            <li>Konfirmasi pembayaran dan selesaikan transaksi</li>
+                                        </ol>
+                                    </div>
+                                    <div class="va-timer">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Sisa waktu pembayaran: <strong id="paymentTimer">23:59:45</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="payment-actions">
+                                <button class="btn btn-outline" onclick="changePaymentMethod()">
+                                    <i class="fas fa-exchange-alt"></i> Ubah Metode
+                                </button>
+                                <button class="btn btn-success" onclick="confirmPayment()">
+                                    <i class="fas fa-check"></i> Saya Sudah Bayar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Laporan Pajak</h2>
+                    <p>Kelola dan unduh semua laporan pajak Anda</p>
+                </div>
+
+                <div class="reports-toolbar">
+                    <div class="toolbar-left">
+                        <button class="btn btn-primary" onclick="generateReport()">
+                            <i class="fas fa-download"></i> Unduh Laporan
+                        </button>
+                        <button class="btn btn-outline" onclick="printReport()">
+                            <i class="fas fa-print"></i> Cetak
+                        </button>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="view-toggle">
+                            <button class="view-btn active" onclick="setView('table')">
+                                <i class="fas fa-table"></i>
+                            </button>
+                            <button class="view-btn" onclick="setView('card')">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp">
+                    <div class="card-header">
+                        <h3>Filter Laporan</h3>
+                        <button class="btn btn-sm btn-outline" onclick="resetFilters()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="report-filters">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Tahun Pajak</label>
+                                    <select class="form-select" id="filterYear">
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Jenis Laporan</label>
+                                    <select class="form-select" id="filterType">
+                                        <option value="all">Semua</option>
+                                        <option value="spt-tahunan">SPT Tahunan</option>
+                                        <option value="spt-masa">SPT Masa</option>
+                                        <option value="bukti-potong">Bukti Potong</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select class="form-select" id="filterStatus">
+                                        <option value="all">Semua</option>
+                                        <option value="approved">Disetujui</option>
+                                        <option value="processing">Diproses</option>
+                                        <option value="draft">Draft</option>
+                                        <option value="rejected">Ditolak</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Periode</label>
+                                    <select class="form-select">
+                                        <option>Semua Periode</option>
+                                        <option>Januari - Maret</option>
+                                        <option>April - Juni</option>
+                                        <option>Juli - September</option>
+                                        <option>Oktober - Desember</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="applyFilters()">
+                                <i class="fas fa-filter"></i> Terapkan Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="card-header">
+                        <h3>Daftar Laporan</h3>
+                        <div class="card-info">
+                            <span>Menampilkan <strong>10</strong> dari <strong>25</strong> laporan</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="reports-table" id="tableView">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" id="selectAll">
+                                            <label for="selectAll"></label>
+                                        </th>
+                                        <th>Nomor Laporan</th>
+                                        <th>Jenis</th>
+                                        <th>Periode</th>
+                                        <th>Status</th>
+                                        <th>Tanggal Submit</th>
+                                        <th>Jumlah Pajak</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" id="report1">
+                                            <label for="report1"></label>
+                                        </td>
+                                        <td>
+                                            <div class="report-id">
+                                                <strong>SPT-2024-001</strong>
+                                                <small>ID: 88702024000001</small>
+                                            </div>
+                                        </td>
+                                        <td>SPT Tahunan</td>
+                                        <td>2024</td>
+                                        <td><span class="status-badge approved">Disetujui</span></td>
+                                        <td>15 Mar 2024</td>
+                                        <td>Rp 45.000.000</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn-icon" onclick="viewReport('SPT-2024-001')" title="Lihat">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn-icon" onclick="downloadReport('SPT-2024-001')" title="Unduh">
+                                                    <i class="fas fa-download"></i>
+                                                </button>
+                                                <button class="btn-icon" onclick="shareReport('SPT-2024-001')" title="Bagikan">
+                                                    <i class="fas fa-share"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" id="report2">
+                                            <label for="report2"></label>
+                                        </td>
+                                        <td>
+                                            <div class="report-id">
+                                                <strong>SPT-2024-002</strong>
+                                                <small>ID: 88702024000002</small>
+                                            </div>
+                                        </td>
+                                        <td>SPT Masa</td>
+                                        <td>Nov 2024</td>
+                                        <td><span class="status-badge processing">Diproses</span></td>
+                                        <td>30 Nov 2024</td>
+                                        <td>Rp 5.000.000</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn-icon" onclick="viewReport('SPT-2024-002')" title="Lihat">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn-icon disabled" title="Menunggu persetujuan">
+                                                    <i class="fas fa-download"></i>
+                                                </button>
+                                                <button class="btn-icon" onclick="shareReport('SPT-2024-002')" title="Bagikan">
+                                                    <i class="fas fa-share"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" id="report3">
+                                            <label for="report3"></label>
+                                        </td>
+                                        <td>
+                                            <div class="report-id">
+                                                <strong>SPT-2024-003</strong>
+                                                <small>ID: 88702024000003</small>
+                                            </div>
+                                        </td>
+                                        <td>SPT Masa</td>
+                                        <td>Okt 2024</td>
+                                        <td><span class="status-badge approved">Disetujui</span></td>
+                                        <td>31 Okt 2024</td>
+                                        <td>Rp 5.000.000</td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn-icon" onclick="viewReport('SPT-2024-003')" title="Lihat">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn-icon" onclick="downloadReport('SPT-2024-003')" title="Unduh">
+                                                    <i class="fas fa-download"></i>
+                                                </button>
+                                                <button class="btn-icon" onclick="shareReport('SPT-2024-003')" title="Bagikan">
+                                                    <i class="fas fa-share"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="reports-grid" id="cardView" style="display: none;">
+                            <div class="report-card">
+                                <div class="report-header">
+                                    <h4>SPT Tahunan 2024</h4>
+                                    <span class="status-badge approved">Disetujui</span>
+                                </div>
+                                <div class="report-body">
+                                    <div class="report-info">
+                                        <p><strong>Nomor:</strong> SPT-2024-001</p>
+                                        <p><strong>Periode:</strong> 2024</p>
+                                        <p><strong>Tanggal:</strong> 15 Mar 2024</p>
+                                        <p><strong>Jumlah:</strong> Rp 45.000.000</p>
+                                    </div>
+                                </div>
+                                <div class="report-footer">
+                                    <button class="btn btn-sm btn-outline" onclick="viewReport('SPT-2024-001')">
+                                        <i class="fas fa-eye"></i> Lihat
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="downloadReport('SPT-2024-001')">
+                                        <i class="fas fa-download"></i> Unduh
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="report-card">
+                                <div class="report-header">
+                                    <h4>SPT Masa November</h4>
+                                    <span class="status-badge processing">Diproses</span>
+                                </div>
+                                <div class="report-body">
+                                    <div class="report-info">
+                                        <p><strong>Nomor:</strong> SPT-2024-002</p>
+                                        <p><strong>Periode:</strong> Nov 2024</p>
+                                        <p><strong>Tanggal:</strong> 30 Nov 2024</p>
+                                        <p><strong>Jumlah:</strong> Rp 5.000.000</p>
+                                    </div>
+                                </div>
+                                <div class="report-footer">
+                                    <button class="btn btn-sm btn-outline" onclick="viewReport('SPT-2024-002')">
+                                        <i class="fas fa-eye"></i> Lihat
+                                    </button>
+                                    <button class="btn btn-sm btn-primary disabled" disabled>
+                                        <i class="fas fa-download"></i> Unduh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <button class="btn btn-outline btn-sm" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="btn btn-sm active">1</button>
+                            <button class="btn btn-sm btn-outline">2</button>
+                            <button class="btn btn-sm btn-outline">3</button>
+                            <button class="btn btn-outline btn-sm">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div id="history" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Riwayat Transaksi</h2>
+                    <p>Lihat semua riwayat pembayaran dan transaksi pajak Anda</p>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp">
+                    <div class="card-header">
+                        <h3>Filter Riwayat</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="history-filters">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Dari Tanggal</label>
+                                    <input type="date" class="form-control" id="historyStartDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Sampai Tanggal</label>
+                                    <input type="date" class="form-control" id="historyEndDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Jenis Transaksi</label>
+                                    <select class="form-select">
+                                        <option>Semua</option>
+                                        <option>Pembayaran Pajak</option>
+                                        <option>Restitusi</option>
+                                        <option>Penyetoran</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select class="form-select">
+                                        <option>Semua</option>
+                                        <option>Berhasil</option>
+                                        <option>Pending</option>
+                                        <option>Gagal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="filterHistory()">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="card-header">
+                        <h3>Riwayat Pembayaran</h3>
+                        <div class="export-options">
+                            <button class="btn btn-sm btn-outline" onclick="exportHistory('pdf')">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline" onclick="exportHistory('excel')">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="history-timeline">
+                            <div class="timeline-item animate__animated animate__fadeInLeft">
+                                <div class="timeline-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h4>Pembayaran PPh Pasal 21</h4>
+                                        <span class="timeline-date">30 Nov 2024, 14:30</span>
+                                    </div>
+                                    <p>Periode: November 2024</p>
+                                    <div class="timeline-details">
+                                        <div class="detail-item">
+                                            <span>Nomor Transaksi:</span>
+                                            <span>TRX-20241130-001</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Metode:</span>
+                                            <span>BCA Virtual Account</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-amount">Rp 5.000.000</div>
+                                    <div class="timeline-actions">
+                                        <span class="status-badge success">Berhasil</span>
+                                        <button class="btn btn-sm btn-outline" onclick="viewTransaction('TRX-20241130-001')">
+                                            <i class="fas fa-eye"></i> Detail
+                                        </button>
+                                        <button class="btn btn-sm btn-outline" onclick="downloadReceipt('TRX-20241130-001')">
+                                            <i class="fas fa-download"></i> Bukti
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item animate__animated animate__fadeInLeft" style="animation-delay: 0.1s;">
+                                <div class="timeline-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h4>Pembayaran PPN</h4>
+                                        <span class="timeline-date">31 Okt 2024, 10:15</span>
+                                    </div>
+                                    <p>Periode: Oktober 2024</p>
+                                    <div class="timeline-details">
+                                        <div class="detail-item">
+                                            <span>Nomor Transaksi:</span>
+                                            <span>TRX-20241031-002</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Metode:</span>
+                                            <span>GoPay</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-amount">Rp 5.000.000</div>
+                                    <div class="timeline-actions">
+                                        <span class="status-badge success">Berhasil</span>
+                                        <button class="btn btn-sm btn-outline" onclick="viewTransaction('TRX-20241031-002')">
+                                            <i class="fas fa-eye"></i> Detail
+                                        </button>
+                                        <button class="btn btn-sm btn-outline" onclick="downloadReceipt('TRX-20241031-002')">
+                                            <i class="fas fa-download"></i> Bukti
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+                                <div class="timeline-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h4>Pembayaran PPh Pasal 22</h4>
+                                        <span class="timeline-date">15 Nov 2024, 09:00</span>
+                                    </div>
+                                    <p>Periode: November 2024</p>
+                                    <div class="timeline-details">
+                                        <div class="detail-item">
+                                            <span>Nomor Transaksi:</span>
+                                            <span>TRX-20241115-003</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span>Metode:</span>
+                                            <span>Mandiri Virtual Account</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-amount">Rp 2.500.000</div>
+                                    <div class="timeline-actions">
+                                        <span class="status-badge pending">Pending</span>
+                                        <button class="btn btn-sm btn-outline" onclick="viewTransaction('TRX-20241115-003')">
+                                            <i class="fas fa-eye"></i> Detail
+                                        </button>
+                                        <button class="btn btn-sm btn-primary" onclick="completePayment('TRX-20241115-003')">
+                                            <i class="fas fa-check"></i> Konfirmasi
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- e-Filing Page -->
+            <div id="efiling" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>e-Filing</h2>
+                    <p>Lapor pajak online dengan mudah dan cepat</p>
+                </div>
+
+                <div class="efiling-wizard">
+                    <div class="wizard-steps">
+                        <div class="wizard-step active" id="wizardStep1">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Pilih Jenis SPT</div>
+                        </div>
+                        <div class="wizard-step" id="wizardStep2">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Isi Formulir</div>
+                        </div>
+                        <div class="wizard-step" id="wizardStep3">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Upload Dokumen</div>
+                        </div>
+                        <div class="wizard-step" id="wizardStep4">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Konfirmasi</div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-content">
+                        <div id="wizardContent1" class="wizard-panel active">
+                            <div class="card animate__animated animate__fadeInUp">
+                                <div class="card-header">
+                                    <h3>Pilih Jenis SPT</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="spt-types">
+                                        <label class="spt-type-card">
+                                            <input type="radio" name="sptType" value="1770">
+                                            <div class="spt-card">
+                                                <div class="spt-icon">
+                                                    <i class="fas fa-user-tie"></i>
+                                                </div>
+                                                <h4>SPT Tahunan 1770</h4>
+                                                <p>Untuk Wajib Pajak Orang Pribadi dengan penghasilan dari usaha/pekerjaan bebas</p>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="spt-type-card">
+                                            <input type="radio" name="sptType" value="1770S">
+                                            <div class="spt-card">
+                                                <div class="spt-icon">
+                                                    <i class="fas fa-briefcase"></i>
+                                                </div>
+                                                <h4>SPT Tahunan 1770 S</h4>
+                                                <p>Untuk Wajib Pajak Orang Pribadi dengan penghasilan dari satu pemberi kerja</p>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="spt-type-card">
+                                            <input type="radio" name="sptType" value="1771">
+                                            <div class="spt-card">
+                                                <div class="spt-icon">
+                                                    <i class="fas fa-building"></i>
+                                                </div>
+                                                <h4>SPT Tahunan 1771</h4>
+                                                <p>Untuk Wajib Pajak Badan</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="wizard-actions">
+                                        <button class="btn btn-primary" onclick="nextWizardStep(2)">
+                                            Lanjut <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wizardContent2" class="wizard-panel">
+                            <div class="card animate__animated animate__fadeInUp">
+                                <div class="card-header">
+                                    <h3>Isi Formulir SPT</h3>
+                                </div>
+                                <div class="card-body">
+                                    <form id="sptForm">
+                                        <div class="form-section">
+                                            <h4>Data Identitas</h4>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label>NPWP</label>
+                                                    <input type="text" class="form-control" value="12.345.678.9-123.456" readonly>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Nama</label>
+                                                    <input type="text" class="form-control" value="Ahmad Wijaya" readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-section">
+                                            <h4>Data Penghasilan</h4>
+                                            <div class="form-group">
+                                                <label>Penghasilan Netto</label>
+                                                <input type="number" class="form-control" placeholder="0">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>PPh Terutang</label>
+                                                <input type="number" class="form-control" placeholder="0">
+                                            </div>
+                                        </div>
+
+                                        <div class="wizard-actions">
+                                            <button type="button" class="btn btn-outline" onclick="prevWizardStep(1)">
+                                                <i class="fas fa-arrow-left"></i> Kembali
+                                            </button>
+                                            <button type="button" class="btn btn-primary" onclick="nextWizardStep(3)">
+                                                Lanjut <i class="fas fa-arrow-right"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wizardContent3" class="wizard-panel">
+                            <div class="card animate__animated animate__fadeInUp">
+                                <div class="card-header">
+                                    <h3>Upload Dokumen Pendukung</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="upload-area" ondrop="handleDrop(event)" ondragover="handleDragOver(event)">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <h4>Drag & Drop dokumen di sini</h4>
+                                        <p>atau</p>
+                                        <button class="btn btn-outline">Pilih File</button>
+                                        <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFileSelect(event)">
+                                        <small class="upload-hint">Format: PDF, JPG, PNG (Max: 5MB per file)</small>
+                                    </div>
+
+                                    <div class="uploaded-files">
+                                        <h4>Dokumen Terupload</h4>
+                                        <div class="file-list">
+                                            <div class="file-item">
+                                                <i class="fas fa-file-pdf"></i>
+                                                <div class="file-info">
+                                                    <span>Bukti_Potong_PPh21.pdf</span>
+                                                    <small>2.3 MB</small>
+                                                </div>
+                                                <button class="btn-icon" onclick="removeFile(this)">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="wizard-actions">
+                                        <button type="button" class="btn btn-outline" onclick="prevWizardStep(2)">
+                                            <i class="fas fa-arrow-left"></i> Kembali
+                                        </button>
+                                        <button type="button" class="btn btn-primary" onclick="nextWizardStep(4)">
+                                            Lanjut <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wizardContent4" class="wizard-panel">
+                            <div class="card animate__animated animate__fadeInUp">
+                                <div class="card-header">
+                                    <h3>Konfirmasi Pengajuan</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="confirmation-summary">
+                                        <h4>Ringkasan SPT</h4>
+                                        <div class="summary-item">
+                                            <span>Jenis SPT:</span>
+                                            <span>SPT Tahunan 1770 S</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span>Tahun Pajak:</span>
+                                            <span>2024</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span>Status:</span>
+                                            <span>Siap Disubmit</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="declaration">
+                                        <label class="checkbox">
+                                            <input type="checkbox" required>
+                                            <span class="checkmark"></span>
+                                            Saya menyatakan bahwa data yang saya berikan adalah benar dan dapat dipertanggungjawabkan
+                                        </label>
+                                    </div>
+
+                                    <div class="wizard-actions">
+                                        <button type="button" class="btn btn-outline" onclick="prevWizardStep(3)">
+                                            <i class="fas fa-arrow-left"></i> Kembali
+                                        </button>
+                                        <button type="button" class="btn btn-success" onclick="submitSPT()">
+                                            <i class="fas fa-paper-plane"></i> Submit SPT
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Page -->
+            <div id="billing" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Tagihan Pajak</h2>
+                    <p>Kelola semua tagihan pajak Anda</p>
+                </div>
+
+                <div class="billing-overview">
+                    <div class="overview-card animate__animated animate__fadeInUp">
+                        <div class="overview-icon total">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3>Total Tagihan</h3>
+                            <p class="overview-value">Rp 10.000.000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="overview-icon urgent">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3>Urgent</h3>
+                            <p class="overview-value">2 Tagihan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="overview-icon overdue">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3>Terlambat</h3>
+                            <p class="overview-value">0 Tagihan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="card-header">
+                        <h3>Daftar Tagihan</h3>
+                        <div class="billing-actions">
+                            <button class="btn btn-sm btn-primary" onclick="payAllBills()">
+                                <i class="fas fa-credit-card"></i> Bayar Semua
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="bills-list">
+                            <div class="bill-item urgent">
+                                <div class="bill-checkbox">
+                                    <input type="checkbox" id="bill1">
+                                    <label for="bill1"></label>
+                                </div>
+                                <div class="bill-info">
+                                    <h4>PPh Pasal 21</h4>
+                                    <p>Periode: November 2024</p>
+                                    <span class="bill-status urgent">Urgent - 5 hari lagi</span>
+                                </div>
+                                <div class="bill-amount">
+                                    <span class="amount">Rp 5.000.000</span>
+                                    <span class="due-date">Jatuh tempo: 15 Des 2024</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="payBill(1)">Bayar</button>
+                            </div>
+
+                            <div class="bill-item pending">
+                                <div class="bill-checkbox">
+                                    <input type="checkbox" id="bill2">
+                                    <label for="bill2"></label>
+                                </div>
+                                <div class="bill-info">
+                                    <h4>PPN</h4>
+                                    <p>Periode: November 2024</p>
+                                    <span class="bill-status pending">10 hari lagi</span>
+                                </div>
+                                <div class="bill-amount">
+                                    <span class="amount">Rp 5.000.000</span>
+                                    <span class="due-date">Jatuh tempo: 20 Des 2024</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="payBill(2)">Bayar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Pengaturan</h2>
+                    <p>Kelola preferensi dan pengaturan akun Anda</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="card animate__animated animate__fadeInUp">
+                        <div class="card-header">
+                            <h3>Pengaturan Akun</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Email Notifikasi</h4>
+                                    <p>Terima notifikasi melalui email</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>SMS Notifikasi</h4>
+                                    <p>Terima notifikasi melalui SMS</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Tambahkan keamanan ekstra</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="card-header">
+                            <h3>Preferensi</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Bahasa</h4>
+                                    <p>Pilih bahasa tampilan</p>
+                                </div>
+                                <select class="form-select">
+                                    <option>Bahasa Indonesia</option>
+                                    <option>English</option>
+                                </select>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Zona Waktu</h4>
+                                    <p>Atur zona waktu lokal</p>
+                                </div>
+                                <select class="form-select">
+                                    <option>WIB (GMT+7)</option>
+                                    <option>WITA (GMT+8)</option>
+                                    <option>CET (GMT+9)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Page -->
+            <div id="help" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Bantuan</h2>
+                    <p>Pusat bantuan dan informasi</p>
+                </div>
+
+                <div class="help-search">
+                    <div class="search-box-large">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Cari bantuan...">
+                        <button class="btn btn-primary">Cari</button>
+                    </div>
+                </div>
+
+                <div class="help-categories">
+                    <div class="category-card animate__animated animate__fadeInUp">
+                        <div class="category-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h4>Kalkulasi Pajak</h4>
+                        <p>Panduan perhitungan pajak</p>
+                    </div>
+                    
+                    <div class="category-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="category-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h4>Pembayaran</h4>
+                        <p>Cara pembayaran pajak</p>
+                    </div>
+                    
+                    <div class="category-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="category-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4>e-Filing</h4>
+                        <p>Panduan lapor pajak online</p>
+                    </div>
+                </div>
+
+                <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="card-header">
+                        <h3>FAQ</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>Bagaimana cara menghitung PPh 21?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>PPh 21 dihitung berdasarkan penghasilan bruto dikurangi PTKP dan biaya jabatan...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile" class="content-page animate__animated animate__fadeIn">
+                <div class="page-header">
+                    <h2>Profil Wajib Pajak</h2>
+                    <p>Kelola informasi profil Anda</p>
+                </div>
+
+                <div class="profile-layout">
+                    <div class="profile-sidebar animate__animated animate__fadeInLeft">
+                        <div class="profile-avatar-section">
+                            <div class="profile-avatar">
+                                <img src="https://picsum.photos/seed/profile/150/150" alt="Profile">
+                                <button class="avatar-edit" onclick="changeAvatar()">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <h3>Ahmad Wijaya</h3>
+                            <p>Wajib Pajak Orang Pribadi</p>
+                            <div class="profile-completion">
+                                <span>Profil 85% lengkap</span>
+                                <div class="completion-bar">
+                                    <div class="completion-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-main animate__animated animate__fadeInRight">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Informasi Pribadi</h3>
+                                <button class="btn btn-sm btn-outline" onclick="editProfile()">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <form id="profileForm">
+                                    <div class="form-section">
+                                        <h4>Data Identitas</h4>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Nama Lengkap</label>
+                                                <input type="text" class="form-control" value="Ahmad Wijaya">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>NPWP</label>
+                                                <input type="text" class="form-control" value="12.345.678.9-123.456" readonly>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Email</label>
+                                                <input type="email" class="form-control" value="ahmad.wijaya@email.com">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>No. Telepon</label>
+                                                <input type="tel" class="form-control" value="0812-3456-7890">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-section">
+                                        <h4>Alamat</h4>
+                                        <div class="form-group">
+                                            <label>Alamat Lengkap</label>
+                                            <textarea class="form-control" rows="3">Jl. Sudirman No. 123, Jakarta Pusat</textarea>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Provinsi</label>
+                                                <select class="form-select">
+                                                    <option selected>DKI Jakarta</option>
+                                                    <option>Jawa Barat</option>
+                                                    <option>Jawa Tengah</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Kota</label>
+                                                <select class="form-select">
+                                                    <option selected>Jakarta Pusat</option>
+                                                    <option>Jakarta Utara</option>
+                                                    <option>Jakarta Selatan</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Kode Pos</label>
+                                                <input type="text" class="form-control" value="10110">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-section">
+                                        <h4>Keamanan</h4>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Password Baru</label>
+                                                <input type="password" class="form-control" placeholder="Kosongkan jika tidak ingin mengubah">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Konfirmasi Password</label>
+                                                <input type="password" class="form-control" placeholder="Ulangi password baru">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Simpan Perubahan
+                                        </button>
+                                        <button type="button" class="btn btn-outline">
+                                            Batal
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Operasi berhasil!</span>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content modal-success animate__animated animate__bounceIn">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Berhasil!</h3>
+            <p id="successMessage">Operasi berhasil dilakukan</p>
+            <button class="btn btn-primary" onclick="closeModal('successModal')">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
